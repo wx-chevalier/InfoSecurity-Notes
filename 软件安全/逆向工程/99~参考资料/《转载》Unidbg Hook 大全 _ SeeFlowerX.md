@@ -604,13 +604,6 @@ function main(){
                 this.buffer = args[2];
             },
 
-            onLeave: function () {
-                console.log(" output:")
-                console.log(this.buffer.readCString());
-            }
-        })
-    }
-
 }
 
 setImmediate(main);
@@ -671,19 +664,6 @@ public void ReplaceArgByConsoleDebugger(){
 
             Pointer buffer = context.getPointerArg(2);
 
-            emulator.attach().addBreakPoint(context.getLRPointer().peer, new BreakPointCallback() {
-                @Override
-                public boolean onHit(Emulator<?> emulator, long address) {
-                    String result = buffer.getString(0);
-                    System.out.println("base64 result:"+result);
-                    return true;
-                }
-            });
-            return true;
-        }
-    });
-}
-
 ```
 
 #### Ⅲ 第三方 Hook 框架
@@ -700,10 +680,6 @@ public void ReplaceArgByXhook(){
         public HookStatus onCall(Emulator<?> emulator, HookContext context, long originFunction) {
             String fakeInput = "hello world";
             int length = fakeInput.length();
-
-            emulator.getBackend().reg_write(ArmConst.UC_ARM_REG_R1, length);
-            MemoryBlock fakeInputBlock = emulator.getMemory().malloc(length, true);
-            fakeInputBlock.getPointer().write(fakeInput.getBytes(StandardCharsets.UTF_8));
 
             emulator.getBackend().reg_write(ArmConst.UC_ARM_REG_R0, fakeInputBlock.getPointer().peer);
 
@@ -945,9 +921,6 @@ n_addr_assemble.writeByteArray([0x00, 0x20, 0x00, 0xBF]);
 var str_name_so = "libhookinunidbg.so";
 var n_addr_func_offset = 0x8CA;
 
-var n_addr_so = Module.findBaseAddress(str_name_so);
-var n_addr_assemble = n_addr_so.add(n_addr_func_offset);
-
 Memory.patchCode(n_addr_assemble, 4, function () {
 
     var cw = new ThumbWriter(n_addr_assemble);
@@ -1168,8 +1141,6 @@ public class hookInUnidbg {
 
         memory.setLibraryResolver(new AndroidResolver(23));
 
-        vm = emulator.createDalvikVM(new File("unidbg-android/src/test/resources/tutorial/hookinunidbg.apk"));
-
         DalvikModule dmLibc = vm.loadLibrary(new File("unidbg-android/src/main/resources/android/sdk23/lib/libc.so"), true);
         moduleLibc = dmLibc.getModule();
 
@@ -1188,11 +1159,6 @@ public class hookInUnidbg {
         DvmObject<?> dvmObject = dvmClass.newObject(null);
         dvmObject.callJniMethodObject(emulator, methodSign);
 
-    }
-
-    public static void main(String[] args) {
-        hookInUnidbg mydemo = new hookInUnidbg();
-        mydemo.call();
     }
 
     public void hookStrcmpByUnicorn(){
@@ -1251,19 +1217,6 @@ public class hookInUnidbg {
 ```
 package com.tutorial;
 
-import com.github.unidbg.AndroidEmulator;
-import com.github.unidbg.Emulator;
-import com.github.unidbg.Module;
-import com.github.unidbg.arm.context.RegisterContext;
-import com.github.unidbg.debugger.BreakPointCallback;
-import com.github.unidbg.hook.hookzz.*;
-import com.github.unidbg.linux.android.AndroidEmulatorBuilder;
-import com.github.unidbg.linux.android.AndroidResolver;
-import com.github.unidbg.linux.android.dvm.*;
-import com.github.unidbg.memory.Memory;
-import unicorn.ArmConst;
-import java.io.File;
-
 public class hookInUnidbg {
     private final AndroidEmulator emulator;
     private final VM vm;
@@ -1278,8 +1231,6 @@ public class hookInUnidbg {
 
         memory.setLibraryResolver(new AndroidResolver(23));
 
-        vm = emulator.createDalvikVM(new File("unidbg-android/src/test/resources/tutorial/hookinunidbg.apk"));
-
         emulator.attach().addBreakPoint(0x40000000 + 0x978);
 
         DalvikModule dm = vm.loadLibrary("hookinunidbg", true);
@@ -1289,17 +1240,6 @@ public class hookInUnidbg {
         dm.callJNI_OnLoad(emulator);
     }
 
-    public void call(){
-        DvmClass dvmClass = vm.resolveClass("com/example/hookinunidbg/MainActivity");
-        String methodSign = "call()V";
-        DvmObject<?> dvmObject = dvmClass.newObject(null);
-        dvmObject.callJniMethodObject(emulator, methodSign);
-
-    }
-
-    public static void main(String[] args) {
-        hookInUnidbg mydemo = new hookInUnidbg();
-        mydemo.call();
     }
 
 }
@@ -1375,8 +1315,6 @@ public class hookInUnidbg{
 
         memory.setLibraryResolver(new AndroidResolver(23));
 
-        vm = emulator.createDalvikVM(new File("unidbg-android/src/test/resources/tutorial/hookinunidbg.apk"));
-
         DalvikModule dm = vm.loadLibrary("hookinunidbg", true);
 
         Module module = dm.getModule();
@@ -1384,17 +1322,6 @@ public class hookInUnidbg{
         dm.callJNI_OnLoad(emulator);
     }
 
-    public void call(){
-        DvmClass dvmClass = vm.resolveClass("com/example/hookinunidbg/MainActivity");
-        String methodSign = "call()V";
-        DvmObject<?> dvmObject = dvmClass.newObject(null);
-        dvmObject.callJniMethodObject(emulator, methodSign);
-
-    }
-
-    public static void main(String[] args) {
-        hookInUnidbg mydemo = new hookInUnidbg();
-        mydemo.call();
     }
 
 }

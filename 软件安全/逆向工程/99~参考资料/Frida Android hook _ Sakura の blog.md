@@ -409,11 +409,6 @@ public class MainActivity extends AppCompatActivity {
     EditText password_et;
     TextView message_tv;
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-
         password_et = (EditText) this.findViewById(R.id.editText2);
         username_et = (EditText) this.findViewById(R.id.editText);
         message_tv = ((TextView) findViewById(R.id.textView));
@@ -2137,11 +2132,6 @@ public class MainActivity extends AppCompatActivity {
     static {
         System.loadLibrary("native-lib");
     }
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
 
         // Example of a call to a native method
         TextView tv = (TextView) findViewById(R.id.sample_text);
