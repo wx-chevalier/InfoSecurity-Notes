@@ -35,7 +35,6 @@ function hook() {
   }
   }
 
-
 ```
 
 我们可以看到，hook 的结果和抓包结果一致
@@ -133,8 +132,6 @@ public class Md5Crypt440 extends AbstractJni {
     }
 }
 
-
-
 ```
 
 值得注意的是，这个 app 不用补任何环境，非常轻松地就运行出了结果。
@@ -152,7 +149,6 @@ public void HookByConsoleDebugger(){
     Debugger debugger = emulator.attach();
     debugger.addBreakPoint(module.base+0x13E3C);
 }
-
 
 ```
 
@@ -211,7 +207,6 @@ public void hookBytesToInt() {
 
         });
     }
-
 
 ```
 

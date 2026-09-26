@@ -12,12 +12,12 @@
 
 ## 对 recvfrom 进行跟踪
 
-![](https://bbs.pediy.com/upload/attach/202203/903162_AE84XGKCDB8RBY6.jpg)  
+![](https://bbs.pediy.com/upload/attach/202203/903162_AE84XGKCDB8RBY6.jpg)
 **在这里感谢珍惜大佬介绍的 seccomp 机制，推荐一波珍惜大佬的课程能学到很多有趣的骚操作。**
 
 # 什么是 seccomp
 
-[seccomp 沙箱机制介绍文章](http://pollux.cc/2019/09/22/seccomp%E6%B2%99%E7%AE%B1%E6%9C%BA%E5%88%B6%20&%202019ByteCTF%20VIP/#%E9%80%9A%E8%BF%87%E4%BD%BF%E7%94%A8%E8%AF%A5%E5%BA%93%E7%9A%84%E5%87%BD%E6%95%B0%E5%AE%9E%E7%8E%B0%E7%A6%81%E7%94%A8execve%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%94%A8)  
+[seccomp 沙箱机制介绍文章](http://pollux.cc/2019/09/22/seccomp%E6%B2%99%E7%AE%B1%E6%9C%BA%E5%88%B6%20&%202019ByteCTF%20VIP/#%E9%80%9A%E8%BF%87%E4%BD%BF%E7%94%A8%E8%AF%A5%E5%BA%93%E7%9A%84%E5%87%BD%E6%95%B0%E5%AE%9E%E7%8E%B0%E7%A6%81%E7%94%A8execve%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%94%A8)
 seccomp 是 Linux 内核提供的一种应用程序沙箱机制，主要通过限制进程的系统调用来完成部分沙箱隔离功能。seccomp-bpf 是 seccomp 的一个扩展，它可以通过配置来允许应用程序调用其他的系统调用。
 
 # 如何和 frida 结合
@@ -165,7 +165,7 @@ function stacktrace(pc, fp, sp) {
 
 # GITHUB
 
-**求 star**  
+**求 star**
 [https://github.com/Abbbbbi/Frida-Seccomp](https://github.com/Abbbbbi/Frida-Seccomp)
 
 # 如何使用
@@ -176,8 +176,8 @@ python3 multi_frida_seccomp.py
 
 ```
 
-log 信息可以在 logcat 过滤 “seccomp” 查看  
-同时也自动保存到了「包名*pid*时间戳」文件夹内（支持多进程）  
+log 信息可以在 logcat 过滤 “seccomp” 查看
+同时也自动保存到了「包名*pid*时间戳」文件夹内（支持多进程）
 ![](https://bbs.pediy.com/upload/attach/202203/903162_DSYWMSBGQMMVBJ8.png)
 
 [【公告】看雪团队招聘安全工程师，将兴趣和工作融合在一起！看雪 20 年安全圈的口碑，助你快速成长！](https://job.kanxue.com/position-read-1104.htm)

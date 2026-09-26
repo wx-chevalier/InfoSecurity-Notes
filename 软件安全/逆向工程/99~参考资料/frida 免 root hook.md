@@ -226,7 +226,6 @@ Java.perform(function()
   }
 });
 
-
 ```
 
 写完 js 把注入脚本放到之前配置的路径下

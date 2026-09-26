@@ -4,7 +4,7 @@
 
 ## [](#建了一个知识星球：天问之路 "建了一个知识星球：天问之路")建了一个知识星球：天问之路
 
-如果想学习二进制安全，或者和我交流，欢迎来这里找我 w  
+如果想学习二进制安全，或者和我交流，欢迎来这里找我 w
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2021-06-22-034815.jpg)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2021-06-22-034815.jpg)
 
 ## [](#Frida环境 "Frida环境")Frida 环境
@@ -28,7 +28,7 @@ pyenv install 3.8.2
 pyenv versions
 sakura@sakuradeMacBook-Pro:~$ pyenv versions
   system
-* 3.8.2 (set by /Users/sakura/.python-version)
+- 3.8.2 (set by /Users/sakura/.python-version)
 切换到我们装的
 pyenv local 3.8.2
 python -V
@@ -38,8 +38,8 @@ python local system
 python -V
 ```
 
-另外当你需要临时禁用 pyenv 的时候  
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-04-17-134140.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-04-17-134140.png)  
+另外当你需要临时禁用 pyenv 的时候
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-04-17-134140.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-04-17-134140.png)
 把这个注释了然后另开终端就好了。
 
 关于卸载某个 python 版本
@@ -72,8 +72,8 @@ pip install frida==12.8.0
 pip install frida-tools==5.3.0
 ```
 
-老版本 frida 和对应关系  
-对应关系很好找  
+老版本 frida 和对应关系
+对应关系很好找
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-04-17-134837.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-04-17-134837.png)
 
 ### [](#安装objection "安装objection")安装 objection
@@ -94,7 +94,7 @@ objection -h
 
 下载 frida-server 并解压，在这里下载 [frida-server-12.8.0](https://github.com/frida/frida/releases/download/12.8.0/frida-server-12.8.0-android-arm64.xz)
 
-先 adb shell，然后切换到 root 权限, 把之前 push 进来的 frida server 改个名字叫 fs  
+先 adb shell，然后切换到 root 权限, 把之前 push 进来的 frida server 改个名字叫 fs
 然后运行 frida
 
 ```
@@ -121,7 +121,7 @@ chmod +x fs
 
 2.  使用 vscode 打开此工程，在 agent 文件夹下编写 js，会有智能提示。
 3.  `npm run watch`会监控代码修改自动编译生成 js 文件
-4.  python 脚本或者 cli 加载\_agent.js  
+4.  python 脚本或者 cli 加载\_agent.js
     `frida -U -f com.example.android --no-pause -l _agent.js`
 
 下面是测试脚本
@@ -365,7 +365,6 @@ end
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
     <EditText
         android:id="@+id/editText"
         android:layout_width="fill_parent"
@@ -513,32 +512,32 @@ string_to_recv: b'YWRtaW46MTIzNDU2Jw=='
 
 ### [](#API-List "API List")API List
 
-- `Java.choose(className: string, callbacks: Java.ChooseCallbacks): void`  
+- `Java.choose(className: string, callbacks: Java.ChooseCallbacks): void`
   通过扫描 Java VM 的堆来枚举 className 类的 live instance。
-- `Java.use(className: string): Java.Wrapper<{}>`  
+- `Java.use(className: string): Java.Wrapper<{}>`
   动态为 className 生成 JavaScript Wrapper，可以通过调用`$new()`来调用构造函数来实例化对象。
   在实例上调用`$dispose()`以对其进行显式清理，或者等待 JavaScript 对象被 gc。
-- `Java.perform(fn: () => void): void`  
-  Function to run while attached to the VM.  
-  Ensures that the current thread is attached to the VM and calls fn. (This isn’t necessary in callbacks from Java.)  
+- `Java.perform(fn: () => void): void`
+  Function to run while attached to the VM.
+  Ensures that the current thread is attached to the VM and calls fn. (This isn’t necessary in callbacks from Java.)
   Will defer calling fn if the app’s class loader is not available yet. Use Java.performNow() if access to the app’s classes is not needed.
-- `send(message: any, data?: ArrayBuffer | number[]): void`  
+- `send(message: any, data?: ArrayBuffer | number[]): void`
   任何 JSON 可序列化的值。
   将 JSON 序列化后的 message 发送到您的基于 Frida 的应用程序，并包含 (可选) 一些原始二进制数据。
   The latter is useful if you e.g. dumped some memory using NativePointer#readByteArray().
-- `recv(callback: MessageCallback): MessageRecvOperation`  
-  Requests callback to be called on the next message received from your Frida-based application.  
+- `recv(callback: MessageCallback): MessageRecvOperation`
+  Requests callback to be called on the next message received from your Frida-based application.
   This will only give you one message, so you need to call recv() again to receive the next one.
-- `wait(): void`  
+- `wait(): void`
   堵塞，直到 message 已经 receive 并且 callback 已经执行完毕并返回
 
 ## [](#Frida动静态结合分析 "Frida动静态结合分析")Frida 动静态结合分析
 
 ### [](#Objection "Objection")Objection
 
-- 参考这篇文章  
+- 参考这篇文章
   [实用 FRIDA 进阶：内存漫游、hook anywhere、抓包](https://www.anquanke.com/post/id/197657)
-- objection  
+- objection
   [https://pypi.org/project/objection/](https://pypi.org/project/objection/)
 
 #### [](#objection启动并注入内存 "objection启动并注入内存")objection 启动并注入内存
@@ -630,7 +629,7 @@ Handle    Class                                              toString()
 
 ##### [](#直接启动activity或者服务-android-intent-launch-activity-launch-service-activity-服务 "直接启动activity或者服务 android intent launch_activity/launch_service activity/服务")直接启动 activity 或者服务 `android intent launch_activity/launch_service activity/服务`
 
-`android intent launch_activity com.android.settings.DisplaySettings`  
+`android intent launch_activity com.android.settings.DisplaySettings`
 这个命令比较有趣的是用在如果有些设计的不好，可能就直接绕过了密码锁屏等直接进去。
 
 ```
@@ -679,9 +678,9 @@ android.app.ActionBar.setDisplayHomeAsUpEnabled
 
 ##### [](#hook类的方法（hook类里的所有方法-具体某个方法） "hook类的方法（hook类里的所有方法/具体某个方法）")hook 类的方法（hook 类里的所有方法 / 具体某个方法）
 
-- `android hooking watch class 类名`  
+- `android hooking watch class 类名`
   这样就可以 hook 这个类里面的所有方法，每次调用都会被 log 出来。
-- `android hooking watch class 类名 --dump-args --dump-backtrace --dump-return`  
+- `android hooking watch class 类名 --dump-args --dump-backtrace --dump-return`
   在上面的基础上，额外 dump 参数，栈回溯，返回值
 
   ```
@@ -723,7 +722,7 @@ android.app.ActionBar.setDisplayHomeAsUpEnabled
 
 #### [](#案例学习case1-《仿VX数据库原型取证逆向分析》 "案例学习case1:《仿VX数据库原型取证逆向分析》")案例学习 case1:《仿 VX 数据库原型取证逆向分析》
 
-[附件链接](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1082706)  
+[附件链接](https://www.52pojie.cn/forum.php?mod=viewthread&tid=1082706)
 [android-backup-extractor 工具链接](https://github.com/nelenkov/android-backup-extractor)
 
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-100849.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-100849.png)
@@ -745,9 +744,9 @@ Encryto.db _manifest  a          db
 
 ```
 sakura@sakuradeMacBook-Pro:/Applications/NoxAppPlayer.app/Contents/MacOS$ ./adb connect 127.0.0.1:62001
-* daemon not running. starting it now on port 5037 *
+- daemon not running. starting it now on port 5037 *
 adb E  5139 141210 usb_osx.cpp:138] Unable to create an interface plug-in (e00002be)
-* daemon started successfully *
+- daemon started successfully *
 connected to 127.0.0.1:62001
 sakura@sakuradeMacBook-Pro:/Applications/NoxAppPlayer.app/Contents/MacOS$ ./adb shell
 dream2qltechn:/ # whoami
@@ -760,8 +759,8 @@ Linux localhost 4.0.9+ #222 SMP PREEMPT Sat Mar 14 18:24:36 HKT 2020 i686
 
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-121130.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-121130.png)
 
-肯定还是先定位目标字符串`Wait a Minute,What was happend?`  
-jadx 搜索字符串  
+肯定还是先定位目标字符串`Wait a Minute,What was happend?`
+jadx 搜索字符串
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-121255.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-121255.png)
 
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-121403.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-121403.png)
@@ -774,7 +773,6 @@ jadx 搜索字符串
 frida-ps -U
 ...
 5662  com.example.yaphetshan.tencentwelcome
-
 
 objection -d -g com.example.yaphetshan.tencentwelcome explore
 ```
@@ -837,8 +835,8 @@ hook 一下这个 method
 ...mple.yaphetshan.tencentwelcome on (samsung: 7.1.2) [usb] #
 ```
 
-hook 好之后再打开这个 apk  
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-125545.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-125545.png)  
+hook 好之后再打开这个 apk
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-125545.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-125545.png)
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-125604.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-125604.png)
 
 ```
@@ -859,9 +857,9 @@ Job ID         Hooks  Type
 1v488x28gcs        2  watch-method for: net.sqlcipher.database.SQLiteOpenHelper.getWritableDatabase
 ```
 
-找到参数`ae56f99`  
+找到参数`ae56f99`
 剩下的就是用这个密码去打开加密的 db。
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-125824.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-125824.png)  
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-125824.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-27-125824.png)
 然后 base64 解密一下就好了。
 
 还有一种策略是主动调用, 基于数据流的主动调用分析是非常有意思的。
@@ -1137,7 +1135,7 @@ public class FridaActivity1 extends BaseFridaActivity {
 }
 ```
 
-关键函数在`a(b("请输入密码:")).equals("R4jSLLLLLLLLLLOrLE7/5B+Z6fsl65yj6BgC6YWz66gO6g2t65Pk6a+P65NK44NNROl0wNOLLLL=")`  
+关键函数在`a(b("请输入密码:")).equals("R4jSLLLLLLLLLLOrLE7/5B+Z6fsl65yj6BgC6YWz66gO6g2t65Pk6a+P65NK44NNROl0wNOLLLL=")`
 这里应该直接 hook a，让其返回值为`R4jSLLLLLLLLLLOrLE7/5B+Z6fsl65yj6BgC6YWz66gO6g2t65Pk6a+P65NK44NNROl0wNOLLLL=`就可以进入下一关了。
 
 ```
@@ -1464,7 +1462,7 @@ function ch5() {
 setImmediate(ch5)
 ```
 
-todo 有一个疑问  
+todo 有一个疑问
 [https://github.com/frida/frida/issues/1049](https://github.com/frida/frida/issues/1049)
 
 ### [](#Frida-hook-枚举class，trace原型2 "Frida hook : 枚举class，trace原型2")Frida hook : 枚举 class，trace 原型 2
@@ -1556,12 +1554,12 @@ function more() {
 - 调用栈 / 简单脚本
 - 动态加载自己的 dex
 
-题目下载地址:  
+题目下载地址:
 [https://github.com/tlamb96/kgb_messenger](https://github.com/tlamb96/kgb_messenger)
 
 ### [](#spawn-attach "spawn/attach")spawn/attach
 
-firda 的 - f 参数代表 span 启动  
+firda 的 - f 参数代表 span 启动
 `frida -U -f com.tlamb96.spetsnazmessenger -l frida_russian.js --no-pause`
 
 ```
@@ -1586,7 +1584,7 @@ firda 的 - f 参数代表 span 启动
 这个题目比较简单，但是因为这个 check 是在`onCreate`里，所以 app 刚启动就自动检查，所以这里需要用 spawn 的方式去启动 frida 脚本 hook，而不是 attach。
 这里有两个检查，一个是检查 property 的值，一个是检查 str 的值。
 分别从`System.getProperty`和`System.getenv`里获取，hook 住这两个函数就行。
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-29-092212.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-29-092212.png)  
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-29-092212.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-29-092212.png)
 这里要注意从资源文件里找到`User`的值。
 
 ```
@@ -1651,7 +1649,7 @@ public void onLogin(View view) {
     }
 ```
 
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-29-092522.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-29-092522.png)  
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-29-092522.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-29-092522.png)
 从资源文件里找到 username, 密码则是要算一个 j() 函数，要让它返回 true，顺便打印一下 i 函数 toast 到界面的 flag。
 
 ```
@@ -1669,7 +1667,7 @@ Java.use("android.widget.Toast").makeText.overload('android.content.Context', 'j
 
 ### [](#Frida-hook-hook构造函数-打印栈回溯 "Frida hook :hook构造函数/打印栈回溯")Frida hook :hook 构造函数 / 打印栈回溯
 
-总结:  
+总结:
 hook 构造函数实现通过 use 取得类，然后`clazz.$init.implementation = callback` hook 构造函数。
 
 我们先学习一下怎么 hook 构造函数。
@@ -1745,7 +1743,7 @@ com.android.internal.os.ZygoteInit.main(ZygoteInit.java:807)
 
 ### [](#Frida-hook-手动加载dex并调用 "Frida hook : 手动加载dex并调用")Frida hook : 手动加载 dex 并调用
 
-总结：  
+总结：
 编译出 dex 之后，通过`Java.openClassFile("xxx.dex").load()`加载，这样我们就可以正常通过`Java.use`调用里面的方法了。
 
 现在我们来继续解决这个问题。
@@ -1789,8 +1787,8 @@ private String s;
 所以如果不逆向算法，通过 hook 的方式通过了 a 和 b 的计算，obj 的值还是错误的，也计算不出正确的 flag。
 
 这样就逆向一下算法好了，先自己写一个 apk，用 java 去实现注册机。
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-004653.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-004653.png)  
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-004915.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-004915.png)  
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-004653.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-004653.png)
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-004915.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-004915.png)
 可以直接把 class 文件转成 dex，不复述，我比较懒，所以我直接解压 apk 找到`classes.dex`，并 push 到手机上。
 然后用 frida 加载这个 dex，并调用里面的方法。
 
@@ -1853,8 +1851,8 @@ r_to_hex:0064736c707d6f510020646b73247c4d0068202b4159516700502a214d24675100
   }
   ```
 
-  这里的`[C`是 JNI 函数签名  
-  [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-033242.jpg)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-033242.jpg)  
+  这里的`[C`是 JNI 函数签名
+  [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-033242.jpg)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-033242.jpg)
   [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-033633.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-06-30-033633.png)
 
 ### [](#byte "byte[]")byte[]
@@ -1879,14 +1877,14 @@ Java.use("java.util.Arrays").toString.overload('[B').implementation = function(b
 
 ```
 /**
- * Creates a Java array with elements of the specified `type`, from a
- * JavaScript array `elements`. The resulting Java array behaves like
- * a JS array, but can be passed by reference to Java APIs in order to
- * allow them to modify its contents.
+ - Creates a Java array with elements of the specified `type`, from a
+ - JavaScript array `elements`. The resulting Java array behaves like
+ - a JS array, but can be passed by reference to Java APIs in order to
+ - allow them to modify its contents.
  *
- * @param type Type name of elements.
- * @param elements Array of JavaScript values to use for constructing the
- *                 Java array.
+ - @param type Type name of elements.
+ - @param elements Array of JavaScript values to use for constructing the
+ -                 Java array.
  */
 function array(type: string, elements: any[]): any[];
 ```
@@ -1911,11 +1909,11 @@ Java.use("java.util.Arrays").toString.overload('[C').implementation = function(c
 
 ```
 /**
- * Creates a JavaScript wrapper given the existing instance at `handle` of
- * given class `klass` as returned from `Java.use()`.
+ - Creates a JavaScript wrapper given the existing instance at `handle` of
+ - given class `klass` as returned from `Java.use()`.
  *
- * @param handle An existing wrapper or a JNI handle.
- * @param klass Class wrapper for type to cast to.
+ - @param handle An existing wrapper or a JNI handle.
+ - @param klass Class wrapper for type to cast to.
  */
 function cast(handle: Wrapper | NativePointerValue, klass: Wrapper): Wrapper;
 ```
@@ -1971,9 +1969,9 @@ frida 提供能力去创建一个新的 java class
 
 ```
 /**
-    * Creates a new Java class.
+    - Creates a new Java class.
     *
-    * @param spec Object describing the class to be created.
+    - @param spec Object describing the class to be created.
     */
 function registerClass(spec: ClassSpec): Wrapper;
 ```
@@ -2061,7 +2059,7 @@ Java.perform(function(){
 
 ### [](#打印non-ascii "打印non-ascii")打印 non-ascii
 
-[https://api-caller.com/2019/03/30/frida-note/#non-ascii](https://api-caller.com/2019/03/30/frida-note/#non-ascii)  
+[https://api-caller.com/2019/03/30/frida-note/#non-ascii](https://api-caller.com/2019/03/30/frida-note/#non-ascii)
 类名非 ASCII 字符串时，先编码打印出来, 再用编码后的字符串去 hook.
 
 ```
@@ -2219,8 +2217,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * A native method that is implemented by the 'native-lib' native library,
-     * which is packaged with this application.
+     - A native method that is implemented by the 'native-lib' native library,
+     - which is packaged with this application.
      */
     public native String stringFromJNI();
 
@@ -2274,7 +2272,7 @@ public class Test {
 12-26 23:57:11.786 17682-17682/myapplication.example.com.ndk_demo D/sakura_test: I`m from publicFunc sakura
 ```
 
-`memory list modules`  
+`memory list modules`
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-01-065833.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-01-065833.png)
 
 ## [](#Frida反调试 "Frida反调试")Frida 反调试
@@ -2282,7 +2280,7 @@ public class Test {
 这一节的主要内容就是关于反调试的原理和如何破解反调试，重要内容还是看文章理解即可。
 因为我并不需要做反调试相关的工作，所以部分内容略过。
 
-- Frida 反调试与反反调试基本思路  
+- Frida 反调试与反反调试基本思路
   （Java 层 API、Native 层 API、Syscall)
   - [AntiFrida](https://github.com/qtfreet00/AntiFrida)
   - [frida-detection-demo](https://github.com/b-mueller/frida-detection-demo)
@@ -2315,13 +2313,13 @@ Caching 'Exports'... ok
 
 报错，所以拷贝一份 jni.h 出来
 
-将这两个头文件导入删掉  
+将这两个头文件导入删掉
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-01-104029.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-01-104029.png)
 
-导入成功  
+导入成功
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-01-104113.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-01-104113.png)
 
-现在就能识别\_JNIEnv 了，如图  
+现在就能识别\_JNIEnv 了，如图
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-01-104131.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-01-104131.png)
 
 ### [](#JNI函数符号hook "JNI函数符号hook")JNI 函数符号 hook
@@ -2439,7 +2437,7 @@ function hook_art(){
 ### [](#JNI函数参数、返回值打印和替换 "JNI函数参数、返回值打印和替换")JNI 函数参数、返回值打印和替换
 
 - libc 函数符号 hook
-- libc 函数参数、返回值打印和替换  
+- libc 函数参数、返回值打印和替换
   hook libc 的也和上面的完全一样，也不赘述了。
   所以看到这里，究其本质就是找到导出符号和它所在的 so 基地址了。
 
@@ -2695,39 +2693,39 @@ Interceptor.attach(f, {
 
 ### [](#inline-hook "inline hook")inline hook
 
-inline hook 简单理解就是不是 hook 函数开始执行的地方，而是 hook 函数中间执行的指令  
+inline hook 简单理解就是不是 hook 函数开始执行的地方，而是 hook 函数中间执行的指令
 整体来说没什么区别，就是把找函数符号地址改成从 so 里找到偏移，然后加到 so 基地址上就行, 注意一下它的 attach 的 callback。
 
 ```
 /**
- * Callback to invoke when an instruction is about to be executed.
+ - Callback to invoke when an instruction is about to be executed.
  */
 type InstructionProbeCallback = (this: InvocationContext, args: InvocationArguments) => void;
 type InvocationContext = PortableInvocationContext | WindowsInvocationContext | UnixInvocationContext;
 
 interface PortableInvocationContext {
     /**
-     * Return address.
+     - Return address.
      */
     returnAddress: NativePointer;
 
     /**
-     * CPU registers. You may also update register values by assigning to these keys.
+     - CPU registers. You may also update register values by assigning to these keys.
      */
     context: CpuContext;
 
     /**
-     * OS thread ID.
+     - OS thread ID.
      */
     threadId: ThreadId;
 
     /**
-     * Call depth of relative to other invocations.
+     - Call depth of relative to other invocations.
      */
     depth: number;
 
     /**
-     * User-defined invocation data. Useful if you want to read an argument in `onEnter` and act on it in `onLeave`.
+     - User-defined invocation data. Useful if you want to read an argument in `onEnter` and act on it in `onLeave`.
      */
     [x: string]: any;
 }
@@ -2769,7 +2767,7 @@ interface Arm64CpuContext extends PortableCpuContext {
 }
 ```
 
-我的 so 是自己编译的，具体的汇编代码如下, 总之这里很明显在 775C 时，x0 里保存的是一个指向”sakura” 这个字符串的指针。(其实我也不是很看得懂 arm64 了已经，就随便 hook 了一下)  
+我的 so 是自己编译的，具体的汇编代码如下, 总之这里很明显在 775C 时，x0 里保存的是一个指向”sakura” 这个字符串的指针。(其实我也不是很看得懂 arm64 了已经，就随便 hook 了一下)
 所以 hook 这个指令，然后`Memory.readCString(this.context.x0);`打印出来，结果如下
 
 ```
@@ -2855,8 +2853,8 @@ n/u0a128 for activity com.gdufs.xman/.MainActivity
 12-28 05:53:26.980 26615 26615 D com.gdufs.xman m=: Xman
 ```
 
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-101517.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-101517.png)  
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-101821.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-101821.png)  
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-101517.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-101517.png)
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-101821.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-101821.png)
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-101843.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-101843.png)
 
 ```
@@ -2883,7 +2881,7 @@ function main() {
 setImmediate(main())
 ```
 
-这样我们继续看 work 的逻辑  
+这样我们继续看 work 的逻辑
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-120940.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-120940.png)
 
 v2 是从 getValue 得到的，看上去就是 m 字段的值，此时应该是 1，一会 hook 一下看看。
@@ -2918,7 +2916,7 @@ Installing collected packages: hexdump, jnitrace
 Successfully installed hexdump-3.3 jnitrace-3.0.8
 ```
 
-usage: `jnitrace [options] -l libname target`  
+usage: `jnitrace [options] -l libname target`
 默认应该是 spawn 运行的，
 
 - `-m`来指定是`spawn`还是`attach`
@@ -2948,7 +2946,6 @@ usage: `jnitrace [options] -l libname target`
       355 ms ------------------------Backtrace------------------------
       355 ms |-> 0xda13a51b: JNI_OnLoad+0x12 (libmyjni.so:0xda139000)
 
-
              /* TID 28890 */
       529 ms [+] JNIEnv->FindClass
       529 ms |- JNIEnv*          : 0xeff312a0
@@ -2958,7 +2955,6 @@ usage: `jnitrace [options] -l libname target`
 
       529 ms ------------------------Backtrace------------------------
       529 ms |-> 0xda13a539: JNI_OnLoad+0x30 (libmyjni.so:0xda139000)
-
 
              /* TID 28890 */
       584 ms [+] JNIEnv->RegisterNatives
@@ -2974,7 +2970,6 @@ usage: `jnitrace [options] -l libname target`
       584 ms ------------------------Backtrace------------------------
       584 ms |-> 0xda13a553: JNI_OnLoad+0x4a (libmyjni.so:0xda139000)
 
-
              /* TID 28890 */
       638 ms [+] JNIEnv->FindClass
       638 ms |- JNIEnv*          : 0xeff312a0
@@ -2984,7 +2979,6 @@ usage: `jnitrace [options] -l libname target`
 
       638 ms -----------------------Backtrace-----------------------
       638 ms |-> 0xda13a377: setValue+0x12 (libmyjni.so:0xda139000)
-
 
              /* TID 28890 */
       688 ms [+] JNIEnv->GetStaticFieldID
@@ -3059,10 +3053,10 @@ __attribute__((__constructor__)) static void sakura_init() {
 2016-12-29 16:51:23.017 5160-5160/com.example.ndk_demo D/sakura1328: Enter sakura_init......
 ```
 
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161438.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161438.png)  
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161438.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161438.png)
 IDA 快捷键`shift+F7`找到 segment，然后就可以找到`.init_array`段，然后就可以找到里面保存的函数地址。
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161519.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161519.png)  
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161601.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161601.png)  
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161519.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161519.png)
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161601.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161601.png)
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161613.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-02-161613.png)
 
 ### [](#IDA动态调试so "IDA动态调试so")IDA 动态调试 so
@@ -3076,7 +3070,7 @@ IDA 快捷键`shift+F7`找到 segment，然后就可以找到`.init_array`段，
   TASK com.example.ndk_demo id=161 userId=0
   ```
 
-- 启动 apk, 并让设备将处于一个 Waiting For Debugger 的状态  
+- 启动 apk, 并让设备将处于一个 Waiting For Debugger 的状态
   `adb shell am start -D -n com.example.ndk_demo/.MainActivity`
 - 执行 android_server64
 
@@ -3088,7 +3082,7 @@ IDA 快捷键`shift+F7`找到 segment，然后就可以找到`.init_array`段，
 
 - 新开一个窗口使用 forward 程序进行端口转发：`adb forward tcp:23946 tcp:23946`
 
-`adb forward tcp:<本地机器的网络端口号> tcp:<模拟器或是真机的网络端口号>`  
+`adb forward tcp:<本地机器的网络端口号> tcp:<模拟器或是真机的网络端口号>`
 例: adb [-d|-e|-s ] forward tcp:6100 tcp:7100 表示把本机的 6100 端口号与模拟器的 7100 端口建立起相关，当模拟器或真机向自己的 7100 端口发送了数据，那们我们可以在本机的 6100 端口读取其发送的内容，这是一个很关键的命令，以后我们使用 jdb 调试 apk 之前，就要用它先把目标进程和本地端口建立起关联
 
 - 打开 IDA，选择菜单 Debugger -> Attach -> Remote ARM Linux/Android debugger
@@ -3105,13 +3099,13 @@ IDA 快捷键`shift+F7`找到 segment，然后就可以找到`.init_array`段，
 - jdb 连接调试端口，从而让程序继续运行 `jdb -connect com.sun.jdi.SocketAttach:hostname=127.0.0.1,port=8700`
 - 找到断点并断下。
 
-打开 module  
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-095937.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-095937.png)  
-找到 linker64  
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-095955.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-095955.png)  
-找到 call array 函数  
-[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-100022.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-100022.png)  
-下断并按 F9 断下  
+打开 module
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-095937.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-095937.png)
+找到 linker64
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-095955.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-095955.png)
+找到 call array 函数
+[![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-100022.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-100022.png)
+下断并按 F9 断下
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-100042.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-100042.png)
 
 最终我确实可以调试到`.init_array`的初始化，具体的代码分析见 [Linker 学习笔记](https://wooyun.js.org/drops/Android%20Linker%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0.html)这里。
@@ -3152,7 +3146,7 @@ libnative-lib.so                                 0x79f00c4000  221184 (216.0 KiB
 
 offset = 0x79f00d36b0 - 0x79f00c4000 = 0xf6b0
 
-这样就找到了  
+这样就找到了
 [![](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-122151.png)](https://sakura-1252236262.cos.ap-beijing.myqcloud.com/2020-07-03-122151.png)
 
 #### [](#init-array "init_array")init_array

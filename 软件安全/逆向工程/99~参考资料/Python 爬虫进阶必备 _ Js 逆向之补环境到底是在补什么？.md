@@ -39,7 +39,6 @@ Official Account
 ```
 'window' is not defined
 
-
 ```
 
 那像这样的报错提示应该如何处理？
@@ -48,7 +47,6 @@ Node 环境下一般如下定义
 
 ```
 window = global;
-
 
 ```
 
@@ -76,7 +74,6 @@ window = global;
 var document = {
     cookie:"xxxxxx"
 }
-
 
 ```
 
@@ -115,7 +112,6 @@ var navigator = {
     platform:"win32"
 }
 
-
 ```
 
 就没办法通过这样的检测
@@ -130,7 +126,6 @@ var navigator = {
 var navigator1 = {
     platform:"win32"
 }
-
 
 ```
 
@@ -149,7 +144,6 @@ var Navigator = function() {};
 Navigator.prototype = {"platform": "win32"};
 navigator = new Navigator();
 # 只针对检测 Navigator 原型链的写法
-
 
 ```
 
@@ -184,7 +178,6 @@ navigator = new Navigator();
 ```
  xxx.__proto__ == yyy.prototype
 
-
 ```
 
 这里我们需要用到谷歌浏览器验证一下我们的想法
@@ -208,7 +201,6 @@ var window1 = {
     bbb:"xxxx"
 };
 # 在浏览器里没法定义 window 这里用 window1 做个样子
-
 
 ```
 

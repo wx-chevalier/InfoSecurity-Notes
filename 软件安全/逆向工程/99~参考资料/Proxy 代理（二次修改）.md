@@ -66,7 +66,6 @@
     window = newProxy(window, my_handler(Object.keys({window})[0], 30));
 }());
 
-
 ```
 
 > 代理效果如下，深层代理，更直观
@@ -87,6 +86,5 @@ getter  hook->window.document.addEventListener;  value-> function () {
 
 getter  hook->window.document.addEventListener;  value-> function () {
     };  typeof-> function
-
 
 ```

@@ -68,10 +68,10 @@ constTable=[
 sha1 k 值取值（4 个 k 值，每个 k 值对应 20 步运算）
 
 ```
-第1轮 0≤t≤19步  Kt=0x5A827999 
+第1轮 0≤t≤19步  Kt=0x5A827999
 第2轮 20≤t≤39步 Kt=0x6ED9EBA1
-第3轮 40≤t≤59步 Kt=0x8F188CDC  
-第4轮 60≤t≤7步  Kt=0xCA62C1D6 
+第3轮 40≤t≤59步 Kt=0x8F188CDC
+第4轮 60≤t≤7步  Kt=0xCA62C1D6
 
 ```
 
@@ -467,8 +467,8 @@ unidbg hook：
 
 ```
 public void hook_2AB4(){
-        IHookZz hookZz = HookZz.getInstance(emulator); 
-        hookZz.enable_arm_arm64_b_branch(); 
+        IHookZz hookZz = HookZz.getInstance(emulator);
+        hookZz.enable_arm_arm64_b_branch();
         hookZz.wrap(module.base + 0x2AB4 + 1, new WrapCallback<HookZzArm32RegisterContext>() {
             @Override
             // 方法执行前

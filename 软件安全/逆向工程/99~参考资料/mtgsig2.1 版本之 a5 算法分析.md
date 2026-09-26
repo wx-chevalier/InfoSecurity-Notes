@@ -413,7 +413,7 @@ mtgsig = {
 
 然后我们看 a5 这种密文，一看就是 base64 输出方式，那就  hook 住  base64 的函数验证下
 
-**怎么找 base64 编码函数？  
+**怎么找 base64 编码函数？
 **
 
 老方法：ida 打开 shift + f12 搜索 ABCDE
@@ -535,7 +535,7 @@ hook sub_B468 和 sub_8C8E0
         Mtgsig test = new Mtgsig();
         test.hookbase64();
         test.hookbase64_ret();
-        test.callInit();      
+        test.callInit();
         test.callMain();
     }
 

@@ -53,7 +53,6 @@ public interface Memory extends IO, Loader, StackMemory {
     long STACK_BASE = 0xc0000000L;
     int STACK_SIZE_OF_PAGE = 256;
 
-
     long MMAP_BASE = 0x40000000L;
 
     UnidbgPointer allocateStack(int size);
@@ -206,9 +205,7 @@ public class hookInUnidbg {
 
     hookInUnidbg() {
 
-
         emulator = AndroidEmulatorBuilder.for32Bit().build();
-
 
         final Memory memory = emulator.getMemory();
 
@@ -216,14 +213,9 @@ public class hookInUnidbg {
 
         vm = emulator.createDalvikVM(new File("unidbg-android/src/test/resources/tutorial/hookinunidbg.apk"));
 
-
-
-
-
         DalvikModule dm = vm.loadLibrary("hookinunidbg", true);
 
         module = dm.getModule();
-
 
         dm.callJNI_OnLoad(emulator);
     }
@@ -237,12 +229,10 @@ public class hookInUnidbg {
 
     }
 
-
     public static void main(String[] args) {
         hookInUnidbg mydemo = new hookInUnidbg();
         mydemo.call();
     }
-
 
 }
 
@@ -298,7 +288,6 @@ function main(){
             }
         })
     }
-
 
 }
 
@@ -622,7 +611,6 @@ function main(){
         })
     }
 
-
 }
 
 setImmediate(main);
@@ -652,7 +640,6 @@ size: 11
 ^-----------------------------------------------------------------------------^
 wr1 11
 >>> r1=0xb
-
 
 ```
 
@@ -813,7 +800,6 @@ function main(){
         })
     }
 
-
 }
 
 setImmediate(main);
@@ -962,11 +948,9 @@ var n_addr_func_offset = 0x8CA;
 var n_addr_so = Module.findBaseAddress(str_name_so);
 var n_addr_assemble = n_addr_so.add(n_addr_func_offset);
 
-
 Memory.patchCode(n_addr_assemble, 4, function () {
 
     var cw = new ThumbWriter(n_addr_assemble);
-
 
     cw.putInstruction(0x2000)
 
@@ -1038,7 +1022,6 @@ function searchAndPatch() {
         Memory.patchCode(n_addr_assemble, 4, function () {
 
             var cw = new ThumbWriter(n_addr_assemble);
-
 
             cw.putInstruction(0x2000)
 
@@ -1127,7 +1110,6 @@ extern "C" void _init(void) {
     char str2[15];
     int ret;
 
-
     strcpy(str1, "abcdef");
     strcpy(str2, "ABCDEF");
 
@@ -1147,7 +1129,6 @@ extern "C" void _init(void) {
     }
 
 }
-
 
 ```
 
@@ -1181,9 +1162,7 @@ public class hookInUnidbg {
 
     hookInUnidbg() {
 
-
         emulator = AndroidEmulatorBuilder.for32Bit().build();
-
 
         final Memory memory = emulator.getMemory();
 
@@ -1191,20 +1170,14 @@ public class hookInUnidbg {
 
         vm = emulator.createDalvikVM(new File("unidbg-android/src/test/resources/tutorial/hookinunidbg.apk"));
 
-
         DalvikModule dmLibc = vm.loadLibrary(new File("unidbg-android/src/main/resources/android/sdk23/lib/libc.so"), true);
         moduleLibc = dmLibc.getModule();
 
-
         hookStrcmpByUnicorn();
-
-
-
 
         DalvikModule dm = vm.loadLibrary("hookinunidbg", true);
 
         module = dm.getModule();
-
 
         dm.callJNI_OnLoad(emulator);
     }
@@ -1217,12 +1190,10 @@ public class hookInUnidbg {
 
     }
 
-
     public static void main(String[] args) {
         hookInUnidbg mydemo = new hookInUnidbg();
         mydemo.call();
     }
-
 
     public void hookStrcmpByUnicorn(){
         emulator.attach().addBreakPoint(moduleLibc.findSymbolByName("strcmp").getAddress(), new BreakPointCallback() {
@@ -1265,7 +1236,6 @@ public class hookInUnidbg {
     }
 }
 
-
 ```
 
 但如果想 hook 的目标函数不是 libc 里的函数，就没效果了。比如想在 0x978 下个断点。
@@ -1302,9 +1272,7 @@ public class hookInUnidbg {
 
     hookInUnidbg() {
 
-
         emulator = AndroidEmulatorBuilder.for32Bit().build();
-
 
         final Memory memory = emulator.getMemory();
 
@@ -1314,11 +1282,9 @@ public class hookInUnidbg {
 
         emulator.attach().addBreakPoint(0x40000000 + 0x978);
 
-
         DalvikModule dm = vm.loadLibrary("hookinunidbg", true);
 
         module = dm.getModule();
-
 
         dm.callJNI_OnLoad(emulator);
     }
@@ -1330,7 +1296,6 @@ public class hookInUnidbg {
         dvmObject.callJniMethodObject(emulator, methodSign);
 
     }
-
 
     public static void main(String[] args) {
         hookInUnidbg mydemo = new hookInUnidbg();
@@ -1370,7 +1335,6 @@ public class MyModuleListener implements ModuleListener {
              hook = HookZz.getInstance(emulator);
         }
 
-
         if(module.name.equals("libhookinunidbg.so")){
             hook.instrument(module.base + 0x978 + 1, new InstrumentCallback<RegisterContext>() {
                 @Override
@@ -1403,25 +1367,19 @@ public class hookInUnidbg{
 
     hookInUnidbg() {
 
-
         emulator = AndroidEmulatorBuilder.for32Bit().build();
-
 
         final Memory memory = emulator.getMemory();
 
-
         memory.addModuleListener(new MyModuleListener());
-
 
         memory.setLibraryResolver(new AndroidResolver(23));
 
         vm = emulator.createDalvikVM(new File("unidbg-android/src/test/resources/tutorial/hookinunidbg.apk"));
 
-
         DalvikModule dm = vm.loadLibrary("hookinunidbg", true);
 
         Module module = dm.getModule();
-
 
         dm.callJNI_OnLoad(emulator);
     }
@@ -1433,7 +1391,6 @@ public class hookInUnidbg{
         dvmObject.callJniMethodObject(emulator, methodSign);
 
     }
-
 
     public static void main(String[] args) {
         hookInUnidbg mydemo = new hookInUnidbg();
@@ -1680,7 +1637,6 @@ public class TimeSyscallHandler extends ARM32SyscallHandler {
         return super.handleUnknownSyscall(emulator, NR);
     }
 
-
     private void mygettimeofday(Emulator<?> emulator) {
         Pointer tv = UnidbgPointer.register(emulator, ArmConst.UC_ARM_REG_R0);
         Pointer tz = UnidbgPointer.register(emulator, ArmConst.UC_ARM_REG_R1);
@@ -1882,7 +1838,6 @@ from idaapi import plugin_t
 from idaapi import PLUGIN_PROC
 from idaapi import PLUGIN_OK
 
-
 def getFunctionList():
     functionlist = ""
     minLength = 10
@@ -1894,13 +1849,10 @@ def getFunctionList():
             functionlist += oneFunction
     return functionlist
 
-
-
 def getSoPathAndName():
     fullpath = ida_nalt.get_input_file_path()
     filepath, filename = os.path.split(fullpath)
     return filepath, filename
-
 
 class getFunctions(plugin_t):
     flags = PLUGIN_PROC
@@ -1927,7 +1879,6 @@ class getFunctions(plugin_t):
     def term(self):
         pass
 
-
 def PLUGIN_ENTRY():
     return getFunctions()
 
@@ -1946,7 +1897,6 @@ Interceptor.attach(Module.getExportByName(null, 'read'), {
     console.log('ThreadId : ' + this.threadId);
     console.log('Depth    : ' + this.depth);
     console.log('Errornr  : ' + this.err);
-
 
     this.fd = args[0].toInt32();
     this.buf = args[1];

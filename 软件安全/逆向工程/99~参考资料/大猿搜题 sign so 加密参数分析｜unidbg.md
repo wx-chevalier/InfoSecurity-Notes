@@ -4,7 +4,7 @@
 
 > ❝
 >
-> 「样本: https://www.wandoujia.com/apps/6526244」  
+> 「样本: https://www.wandoujia.com/apps/6526244」
 > 「版本: 11.4.3」
 >
 > ❞
@@ -30,7 +30,6 @@ import os
 import zipfile
 import argparse
 
-
 def rename_class(path):
     files = os.listdir(path)
     dex_index = 0
@@ -50,7 +49,6 @@ def rename_class(path):
             os.rename(old_name, new_name)
     print('[*] 重命名完毕')
 
-
 def extract_META_INF_from_apk(apk_path, target_path):
     r = zipfile.is_zipfile(apk_path)
     if r:
@@ -60,7 +58,6 @@ def extract_META_INF_from_apk(apk_path, target_path):
                 fz.extract(file, target_path)
     else:
         print('[-] %s 不是一个APK文件' % apk_path)
-
 
 def zip_dir(dirname, zipfilename):
     filelist = []
@@ -88,7 +85,6 @@ def zip_dir(dirname, zipfilename):
     print('[*] APK打包成功，你可以拖入APK进行分析啦！')
     z.close()
 
-
 if __name__ == '__main__':
     args = {
         'dex_path': '/Users/admin/Desktop/project/user/user-frida-hook/hook/frida_dump_dex/unpack/xiaoyuansouti',
@@ -99,7 +95,6 @@ if __name__ == '__main__':
     rename_class(args['dex_path'])
     extract_META_INF_from_apk(args['apk_path'], args['dex_path'])
     zip_dir(args['dex_path'], args['output'])
-
 
 ```
 
@@ -127,7 +122,6 @@ function getProcessId() {
     return 'processId: ' + androidProcess.myTid() + ' - ';
 }
 
-
 function printLog() {
     var result = '';
 
@@ -137,7 +131,6 @@ function printLog() {
 
     console.log(getProcessId(), result)
 }
-
 
 function hook() {
     var eClass = Java.use('com.fenbi.android.solar.util.e');
@@ -179,11 +172,9 @@ function hook() {
     }
 }
 
-
 Java.perform(function () {
     hook();
 })
-
 
 ```
 
@@ -237,7 +228,7 @@ public class GetSign_v1143Test extends AbstractJni {
 
     public static void main(String[] args) {
         GetSign_v1143Test getSign_v1143Test = new GetSign_v1143Test();
-        
+
         getSign_v1143Test.destroy();
     }
 
@@ -249,7 +240,6 @@ public class GetSign_v1143Test extends AbstractJni {
         }
     }
 }
-
 
 ```
 
@@ -273,7 +263,6 @@ public void call_zcvsd1wr2t() {
     );
 }
 
-
 ```
 
 直接来 `call` 目标函数
@@ -295,7 +284,6 @@ for (int i = 0; i < certificateMetas.length; i++) {
 
 return new ArrayObject(dvmObjects);
 
-
 ```
 
 具体代码如上，补上继续跑起来
@@ -316,7 +304,6 @@ for (int i = 0; i < bytes.length; i++) {
 }
 
 return new ArrayObject(dvmObjects);
-
 
 ```
 

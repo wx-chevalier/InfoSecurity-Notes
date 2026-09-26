@@ -136,7 +136,7 @@ setImmediate(getByte_LogArgs);
 
 [![](https://blog.seeflower.dev/images/Snipaste_2021-07-16_11-12-21.png)](https://blog.seeflower.dev/images/Snipaste_2021-07-16_11-12-21.png)
 
-> 定义函数 int gettimeofday (struct timeval _tv, struct timezone_ tz);  
+> 定义函数 int gettimeofday (struct timeval _tv, struct timezone_ tz);
 > 函数说明 gettimeofday() 会把目前的时间有 tv 所指的结构返回，当地时区的信息则放到 tz 所指的结构中。
 
 类型信息
@@ -685,7 +685,7 @@ let tm_us = 5151606;
 
 ```
 
-Q: 似乎有些对不上，这是什么问题呢  
+Q: 似乎有些对不上，这是什么问题呢
 A: tm_us 是微秒，显然这里是 5.151606s，超过 1s 了
 
 将`tm_us`改为`151606`，重新整理
@@ -1138,7 +1138,6 @@ def init_state(key: list):
         state[i], state[index] = state[index], state[i]
     return state
 
-
 def enccypt_data(ori_data: bytes, key: list):
     state = init_state(key)
     index_1 = 0
@@ -1153,7 +1152,6 @@ def enccypt_data(ori_data: bytes, key: list):
         key_index = (state[index_2] + state[index_1]) & 0xff
         _ori_data[offset] = (num & ~state[key_index]) | (state[key_index] & ~num)
     return bytes(_ori_data)
-
 
 if __name__ == '__main__':
     import binascii
@@ -1280,7 +1278,6 @@ def generate_hash(message: bytearray) -> bytearray:
     h4 = 0x511E527F
     h6 = 0x1F73D9AB
     h7 = 0x5BD0CD19
-
 
 if __name__ == '__main__':
     import binascii
